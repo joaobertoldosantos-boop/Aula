@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251b">
+  <title>Aventura na Floresta Misteriosa</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 28px 16px; color: #f5f3e8;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        linear-gradient(120deg, rgba(4,18,12,.88), rgba(7,25,17,.68)),
+        url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85") center/cover fixed;
+    }
+    main {
+      width: min(760px, 100%); padding: clamp(26px, 6vw, 54px);
+      text-align: center; border: 1px solid rgba(226,207,145,.55);
+      border-radius: 18px; background: rgba(8, 25, 17, .82);
+      box-shadow: 0 24px 80px #0009; backdrop-filter: blur(7px);
+    }
+    .emblem { font-size: 2.6rem; margin-bottom: 8px; }
+    h1 { margin: 0 0 24px; color: #e7d49a; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.1; }
+    h2 { color: #e7d49a; font-size: 1.65rem; margin: 0 0 16px; }
+    p { font-size: clamp(1.05rem, 2.5vw, 1.22rem); line-height: 1.75; margin: 0 auto 22px; max-width: 600px; }
+    .prompt { margin-top: 26px; font-weight: bold; color: #e7d49a; }
+    .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; }
+    button {
+      appearance: none; border: 1px solid #d8c58b; border-radius: 9px;
+      padding: 14px 20px; min-width: min(245px, 100%);
+      color: #172319; background: linear-gradient(#f0dfa9, #c7ad69);
+      font: bold 1rem Arial, sans-serif; cursor: pointer;
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+    }
+    button:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 8px 22px #0006; }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    button.dark { color: #f5f3e8; background: linear-gradient(#34483b, #18281e); }
+    .foot { margin: 32px 0 0; color: #c6c1aa; font: .9rem Arial, sans-serif; }
+    .hidden { display: none; }
+    @media (max-width: 520px) { .choices { flex-direction: column; } button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="emblem" aria-hidden="true">🌳</div>
+    <h1>Aventura na Floresta Misteriosa</h1>
+    <section id="intro">
+      <h2>O começo da aventura</h2>
+      <p>Você encontrou um mapa antigo que indica um tesouro escondido em uma floresta misteriosa. Agora você precisa escolher seu caminho!</p>
+      <p class="prompt">Qual caminho deseja seguir?</p>
+      <div class="choices">
+        <button onclick="choose('light')">✨ Seguir o caminho iluminado</button>
+        <button class="dark" onclick="choose('dark')">🌑 Seguir o caminho escuro</button>
+      </div>
+    </section>
+    <section id="story" class="hidden" aria-live="polite">
+      <h2 id="story-title"></h2>
+      <p id="story-text"></p>
+      <div class="choices">
+        <button onclick="restart()">↩ Voltar ao início</button>
+      </div>
+    </section>
+    <p class="foot">Criado para uma aventura interativa 🌟</p>
+  </main>
+  <script>
+    function choose(path) {
+      const title = document.getElementById('story-title');
+      const text = document.getElementById('story-text');
+      if (path === 'light') {
+        title.textContent = '✨ O caminho iluminado';
+        text.textContent = 'Você segue por uma trilha banhada pela luz do sol. Entre as árvores, encontra pequenas marcas douradas nas pedras. Elas parecem indicar o caminho até uma clareira… e talvez até o tesouro. A floresta ainda guarda muitos segredos.';
+      } else {
+        title.textContent = '🌑 O caminho escuro';
+        text.textContent = 'Você entra por uma trilha estreita, onde as copas das árvores escondem quase toda a luz. O silêncio é quebrado por um som distante. Ao avançar com cuidado, percebe símbolos antigos gravados nos troncos. Talvez esse caminho esconda um segredo que poucos encontraram.';
+      }
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('story').classList.remove('hidden');
+    }
+    function restart() {
+      document.getElementById('story').classList.add('hidden');
+      document.getElementById('intro').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
